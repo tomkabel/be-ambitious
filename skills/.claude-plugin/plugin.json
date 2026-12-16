@@ -1,0 +1,8 @@
+{
+  "name": "be-ambitious",
+  "version": "1.0.0",
+  "author": { "name": "RoboNuggets" },
+  "description": "Reframe a task or prompt and check the result against evidence.",
+  "license": "MIT",
+  "skills": ["./be-ambitious"]
+}

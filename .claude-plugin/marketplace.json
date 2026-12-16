@@ -1,0 +1,12 @@
+{
+  "name": "be-ambitious",
+  "description": "Claude Code marketplace for the be-ambitious skill.",
+  "owner": { "name": "tomkabel", "url": "https://github.com/tomkabel" },
+  "plugins": [
+    {
+      "name": "be-ambitious",
+      "source": "./skills",
+      "description": "Reframe a task or prompt and check the result against evidence."
+    }
+  ]
+}

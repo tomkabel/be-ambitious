@@ -1,0 +1,9 @@
+{
+  "name": "be-ambitious",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reframe a task or prompt and check the result against evidence.",
+  "license": "MIT",
+  "keywords": ["pi-package"],
+  "pi": { "skills": ["./skills"] }
+}

@@ -1,6 +1,6 @@
 ---
 name: be-ambitious
-description: Makes a task or prompt more ambitious using Felix Rieseberg's types of ambition, Altitude (aim at the outcome, the goal beyond the goal), Depth (work like the best expert in the field, from the raw data, checked by an outside judge) and Range (bring in other fields and do what their experts do). Writes the ambitious plan and a rewritten prompt, then does the work when it was handed a task. Use when the user types /be-ambitious, says "be more ambitious", "aim higher", "go deeper on this", "what's the goal beyond the goal", "what would a top expert do here", "raise the bar", or asks to make a prompt more ambitious.
+description: Reframe a task or prompt around a more ambitious outcome, stronger evidence, or a method from another field. Use for /be-ambitious, $be-ambitious, or explicit requests such as “aim higher”, “raise the bar”, “push this further”, “find the goal beyond the goal”, “what would a top expert do here?” or “make this prompt more ambitious”. Routine edits, thorough reviews and requests for more detail alone do not qualify.
 license: MIT
 metadata:
   author: RoboNuggets
@@ -9,97 +9,80 @@ metadata:
 
 # Be ambitious
 
-Every idea here comes from Felix Rieseberg's article [How to be more ambitious: a tutorial for humans with models](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/) (13 Oct 2026). Felix works on Claude at Anthropic. This skill turns his article into steps an agent can follow.
+What would change someone’s mind, remove a constraint or solve the problem for good? Build the most consequential improvement into the requested work. Preserve the user’s question, scope and deliverable. Skip bonus artifacts and side projects.
 
-Most people use a model at the size of the task they typed. Model skills grow unevenly, "astounding in some directions, while inadequate in others" (Terence Tao), so the only way to find the astounding parts is to aim higher than feels reasonable.
+## Start with the request
 
-## The rules that matter most
+Use the task after the invocation or the latest substantive request. If neither exists, ask for the task and stop.
 
-1. **Better, not bigger.** Each type raises something: the outcome (Altitude), the standard (Depth) or the set of perspectives (Range). None of them means more deliverables, features or side quests. If a suggestion makes the job larger without making it better, drop it.
-2. **Do what the expert does, not how they talk.** When you bring in a field, use its methods and instruments. Switching vocabulary without switching methods is role play: the transcript gets weirder and the result stays the same.
-3. **An outside judge decides if it worked.** Never grade your own work. Find something other than you or the user that shows the result is right: a test, a benchmark, a reproduction, held-out data, a measurement. Best of all is a tool you can run to get feedback at once.
-4. **Treat the hard target as reasonable.** If a goal looks impossible, assume it's solvable and keep going. Specific hard goals beat "do your best" (Locke and Latham's review of 35 years of goal-setting research, which Felix cites). Report honestly against the judge: a missed hard target with real numbers is a good result. A faked one is not.
-5. **Get the access, don't fake it.** All of this needs a computer you can install software on and access to the real data, through MCP connectors (plug-ins that link an agent to other apps) or other means. If either is missing, name exactly what's missing and what it would unlock. Never invent a source, tool or result to fill the gap.
+- **Rewrite only** when asked to improve a prompt or prepare instructions for later. Review the supplied context, give the brief and write the prompt. Leave the underlying task undone.
+- **Execute** by default, including for a diagnosis or plan. Inspect inputs, tools and environment, measure a baseline where possible, give the brief, act and report. Ask only when missing information blocks progress.
+- **Both** when asked to rewrite and run. Inspect the inputs and tools first. Present the brief, the prompt based on that inspection and the execution result in that order.
 
-## Input
+## Boundaries
 
-The task is whatever follows `/be-ambitious`. If nothing follows, use the user's most recent request. If there's none, ask for the task in one line and stop.
+- Honor permissions, budgets and prior approvals. Ask before changing shared or production state, spending money, installing system-wide software or taking irreversible action unless already authorized.
+- Keep sensitive data in its approved environment. Return only the evidence needed to support the result.
+- Replace a required deliverable or deploy an autonomous workflow only with explicit authorization. When the format is open, choose the strongest authorized approach.
 
-Then decide what you were handed:
+## Find the leverage
 
-- **A task to do** (fix this, build this, analyse this): plan it at the ambitious level, then do it.
-- **A prompt to improve** (a rewrite request, or a task meant for another agent or tool): stop after the rewritten prompt.
+Consider all three angles. Choose by likely impact, even when the best idea is harder to verify. If none fit, say why briefly and complete the original request.
 
-If you can't tell which, stop after the rewritten prompt.
+### Altitude — What is the goal beyond the goal?
 
-## Pick the types that fit
+Use when the work informs a decision or addresses a recurring problem. Skip when the artifact itself is the goal. Climb only as far as the brief allows.
 
-Felix names four types of ambition. **Speed** (the same work in less time) is how most people already use AI and needs no creativity, so he skips it, and so does this skill. Use the other three only where they fit. Most tasks need one or two.
+1. **Diagnose.** What changed, and what would distinguish competing explanations? A library’s falling attendance may reflect fewer open hours. Compare visits per open hour by time slot.
+2. **Find the decision.** Who must act, by when, and what does waiting cost? Lead the board memo with which hours to restore, the staffing trade-off and evidence that would reverse the recommendation.
+3. **Challenge the workflow.** Could a different process catch the problem earlier or eliminate it? If scheduling itself is in scope, replay a proposed staffing rule on past weeks using only information available at each decision. Compare coverage and overtime with the actual schedule. For a memo alone, stop at the recommendation.
 
-| Type | Fits when | Skip when |
-|---|---|---|
-| Altitude | The task serves an outcome. A good tell: people will hold meetings about it | Creative work with no outcome beyond itself |
-| Depth | The task should be done really well | Throwaway work |
-| Range | The result has to land with people, or the obvious field has run out of ideas | A narrow fix with one right answer |
+### Depth — What would an expert discover?
 
-### Altitude: aim at the outcome
+Use when evidence or a specialist technique could change the answer. Skip when precision adds little or no useful evidence or instrument is available. For rewrites, consider what the person running the prompt can obtain.
 
-Ask what the user wants to happen next. What's the goal beyond the goal? Felix used to ask Claude to fix single crashes. Then he asked it to keep the apps crash-free.
+1. What would a leading practitioner do that the brief omitted? Which assumption deserves the hardest test?
+2. Which permitted primary source is closest to the event? What could the summary hide?
+3. Which specialist instrument or technique would expose that blind spot, and how?
+4. What independent observation, test or reference could prove the finding wrong?
 
-Build a ladder of three rungs, each more ambitious than the last. Felix's example is a quarterly business review (QBR) deck:
+Look for patterns nobody thought to ask about. For growing memory use in a photo importer, profile repeated imports with heaptrack, one file format per run. Compare retained allocations by call stack across runs. Investigate unexpected clusters, then check on fresh files whether memory stabilizes after warm-up.
 
-1. **Understand, don't fill in.** Skip updating the numbers in the template. Take in all the data you can get and work out "what changed this quarter, why, and what we should do about it."
-2. **Get to the decisions.** "Work out which three decisions are most urgent in the face of everything you've learned, and start working on potential directions with for/against arguments."
-3. **Replace the ritual.** "The review exists so leadership catches problems early and moves money and people to the right places. Design a better way to do that than a quarterly deck, show from our own history that it would have caught things sooner, and run it beside the current one for a quarter."
+### Range — Who else solves this kind of problem?
 
-The top rung is where durable workflows live, ones that take the human out of the loop. They often need setup first. Before Claude could keep Felix's apps crash-free, it needed to fetch crash reports, map each app version to its git commit, and use Windows, macOS and Linux machines to reproduce and verify fixes. Name that setup as part of the plan.
+Use when another field offers a method that changes the result. Skip when a direct, well-established solution covers the problem and an analogy would add nothing.
 
-Know the ceiling. "Go make money" is still too high for most businesses. If a rung has no outside judge, step down one rung.
+Turn the artifact into an action. Find another field that solves it and use its technique and tools. An exhibition map helps visitors find their way. Borrow a stage designer’s sightline study. In the venue’s Blender model, place cameras at seated and standing eye heights and render each junction. Replace obscured landmarks on the map with visible ones. The renders show sightlines in the model. Only visitors can confirm they understood the route.
 
-### Depth: work like the field's best
+When the environment supports delegation and applicable instructions allow it, use subagents for independent methods worth running in parallel. Give each a distinct question, source material, method, tool and test that could disprove its claim. Otherwise apply the methods yourself. Resolve disagreements against the evidence.
 
-Go one level below the task, to the underlying data, tools and problems. Keep pushing until even the best people in the field could learn something from the work.
+## Set the target and choose an outside check
 
-- **Use the expert's instruments.** Not just their words. Where you'd reach for a markdown table, a top data scientist reaches for a database and a statistical model. The user doesn't need to know what the experts use. You usually do.
-- **Set an unreasonable goal, and treat it as reasonable.** The page loads in 10 seconds and the user asked for 5? Aim for 200 milliseconds.
-- **Challenge what everyone believes.** Get the raw data and test the belief adversarially: "We believe churn is an onboarding problem. Try to reproduce that from the raw data."
-- **Produce new knowledge.** Once you're deep in the data, look for blind spots: "Build a simulation of our customers that reproduces the last year from our logs. Then find the earliest signal of churn we don't know about yet, and show it predicts on data it has not seen."
-- **Bring in an outside judge** (rule 3).
+Keep the user’s acceptance criteria separate from the stretch. When a stretch would change the approach, aim high and explain what success would enable. Distinguish proposed thresholds from measurements. Fix the comparison conditions and success criteria before evaluating changes. Never weaken a check to claim success.
 
-Run every Depth pass through Felix's prompt:
+For checkout at four seconds p95 with a requirement below 1.5 seconds, target 200 ms p95 under the same peak load. Treat it as solvable. Trace the critical path, redesign serial work and measure again without compromising payment correctness. The current design’s latency is no proof of a lower bound. Report the achieved percentile, remaining gap and any measured physical or contractual limit.
 
-> I want a deeper version of this task, not a bigger one. Before rewriting it: (1) say what a top professional in this field would do here that I'm not asking for; (2) name the rawest material they would start from instead of what has already been digested for me; (3) name the specific methods and tools they would use; (4) say what, other than you or me, would show the result is right. Then rewrite my prompt to ask for exactly that.
+- **Fixes and builds** — Confirm a regression test fails for the reported reason before the fix and passes unchanged afterward. Check new behavior and edge cases against a specification or trusted reference. Reject mocks that assume the answer.
+- **Performance** — Warm up and repeat the same workload under matching conditions. Compare the relevant percentile, variation, correctness and resource use.
+- **Analysis and decisions** — Reconcile reproducible calculations with primary records or independent totals. Test alternative explanations. Ground objections in actual stakeholder questions, contrary records or an independent adversarial review. Distinguish association from causation.
+- **Prediction** — Reserve a holdout before exploration, tune on validation data and compare baseline and final models once on the untouched holdout.
+- **Creative work** — Run available checks such as rendering at target sizes, checking accessibility with axe or executing published examples. State what each check establishes.
+- **Human judgment** — Specify a blinded comparison or task and scoring rubric for real participants when needed. Mark it pending until actual results exist. Never simulate reviewers or count your own assessment as independent evidence.
 
-### Range: bring in other fields
+## Give a brief before writing or acting
 
-Look at the work through more fields than used to be affordable. Every heist movie spends its first 30 minutes assembling the crew. Felix sees the most magic here, and it takes the most creativity.
+Share the plan once after inspection. A sentence may suffice for a simple task. Respect explicit output constraints such as “prompt only”.
 
-- **Replace the nouns with verbs.** A trick from *The Art of Innovation* by Tom Kelley and Jonathan Littman. A quarterly review isn't "a deck". It's "getting busy people to believe a story about cause and effect, and to decide under uncertainty, in 30 minutes". The verbs show which fields can help.
-- **Assemble the crew.** Raise the stakes: the deck has to be amazing or aliens blow up Earth, so who does humanity send? For quality: an analyst, a journalist and an editor. If it's presented: a motion designer and an audio designer. As a red team: a short seller and a forensic accountant.
-- **Borrow their tools.** A field brings its software, not only its ideas. Felix's colleague Alex Albert renders interior designs in Blender, a 3D tool.
-- **Do, don't play** (rule 2). Don't write like a short seller. Do what a short seller does to research a position. If you can run subagents, give each field its own subagent with that field's method and tools.
+- State the outcome. Name the angles used and briefly explain any skips. For Altitude, name the decision or process change. For Depth, summarize the four answers. For Range, map the action to a discipline, tool and observable result.
+- Give the measured baseline or say how to obtain it. Name the acceptance criteria, stretch target if useful, and check.
+- Identify relevant access you have. For each blocking gap in data, software, connectors, runtime or permissions, state what it would unlock and what can still be done.
 
-## Output
+## Rewrite
 
-Size the output to the task: a one-line prompt gets a few lines of plan, because the rewritten prompt is the product. In this order:
+Follow the brief with one self-contained fenced prompt. Carry over the original question, deliverable and explicit constraints, including length and format. Specify the outcome, inputs, method, targets, checks and fallback for missing evidence. Say how to measure unknowns. Stop unless execution was also requested.
 
-1. **The goal beyond the goal**, in one line.
-2. **The types that fit**, one line each on why, plus the ones you skipped.
-3. **The plan** for each type you picked. Altitude: the three-rung ladder. Depth: the four answers from Felix's prompt and the hard target. Range: the verbs, then the crew as field, the job they'd actually do, and the method or tool they'd use for it.
-4. **What it needs**: the data, tools and access, marked as already there or missing.
-5. **The rewritten prompt** in one fenced block the user can copy, written the way they'd type it, ending with the outside judge and what counts as a pass.
-6. **Next.** Pick the highest rung you can finish and check with the access you have now. For a prompt to improve, name that rung and stop. For a task to do, name it in one line and start. If even the first rung needs access you don't have, ask for it and stop. Ask first, too, when the rung replaces what the user asked for instead of raising it, spends money, or can't be undone. Ambition raises the standard, not the permissions.
+## Execute
 
-## A short example
+Act on the plan. Isolate changes where attribution matters. Continue pursuing the stretch while evidence suggests a meaningful gain. Stop stretching when it succeeds, a measured limit intervenes, trials yield no useful signal or the budget runs out. Complete all unblocked work.
 
-`/be-ambitious fix the crash in the login screen`
-
-- **Goal beyond the goal:** people can always log in.
-- **Types:** Altitude and Depth. Range skipped, since a crash fix has one right answer.
-- **Altitude ladder:** (1) fix this crash with a test that fails before and passes after; (2) find every crash of this kind in the crash reports and fix the cause, not the symptom; (3) keep login crash-free: fetch crash reports, map versions to commits, reproduce on every platform, fix and verify without waiting to be asked.
-- **Depth:** start from the raw crash dumps and logs, not the bug report. Reproduce before you fix. Target zero login crashes in the next release, not fewer.
-- **Outside judge:** the failing test turns green, and the crash rate in the reporting tool drops to zero for that build.
-
-## Why this works
-
-Felix ends on self-efficacy: people who believe in their own abilities accomplish more, and that belief can be hacked. George Dantzig solved two unsolved statistics problems in 1939 because he thought they were homework. Roger Bannister broke the four-minute mile in 1954, and someone else broke it 46 days later. *The Inner Game of Tennis* argues you play your best when you stop trying so hard. The same holds for the user and the model: say the hard thing is possible, and give permission to fail against an honest judge.
+Check the result against the original request, even after rewriting. Start the report with the requested result and supporting evidence. Report acceptance and any stretch separately as met, missed or unverified. Quantify misses where possible. Distinguish observed limits from unresolved questions and say what would resolve them.
